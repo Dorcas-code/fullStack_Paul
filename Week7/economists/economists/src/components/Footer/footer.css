@@ -1,0 +1,22 @@
+nav.footer-container {
+  box-sizing: border-box;
+
+  background-color: #384697;
+  padding: 2em, 3em;
+  display: flex;
+
+  align-items: center;
+  gap: 1em;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+a {
+  padding: 20px;
+  color: #ffffff;
+}
+
+p {
+  padding: 20px;
+  color: #ffffff;
+}
