@@ -1,0 +1,23 @@
+.footer-container nav {
+  background-color: #384697;
+  padding: 20px;
+  display: flex;
+  gap: 1em;
+  align-items: center;
+  justify-items: center;
+}
+
+nav.footer-container {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+}
+
+a {
+  padding: 20px;
+  color: #ffffff;
+}
+
+p {
+  color: #ffffff;
+}

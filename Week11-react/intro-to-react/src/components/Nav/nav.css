@@ -1,0 +1,10 @@
+nav {
+  background-color: #384697;
+  padding: 2em, 3em;
+  display: flex;
+  gap: 1 em;
+}
+
+a {
+  color: #ffffff;
+}
