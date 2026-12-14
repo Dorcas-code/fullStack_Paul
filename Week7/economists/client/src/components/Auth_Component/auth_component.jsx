@@ -1,13 +1,21 @@
 import React from "react";
-
+import { useState } from "react";
 /* 
     ? Use rfc
     *merges export with the name of the function*/
 function Auth_Component() {
+  let [email, setEmail] = useState("");
+  console.log("email", email);
   return (
-    <form>
+    <form action="" className="form-wrapper">
       <label for="email">Email: </label>
-      <input type="email" id="email" name="email" />
+      <input
+        type="email"
+        id="email"
+        name="email"
+        placeholder="Enter Email"
+        onChange={(e) => console.log(e)}
+      />
       <br />
       <label for="pwd">Password: </label>
       <input type="password" id="pwd" name="pwd" minlength="8" />

@@ -22,7 +22,6 @@ function App() {
       {/* Mounting React Component */}
       <Nav value={navValues} LogoLink={logoURL} />
       <Header />
-
       <section id="center">
         <Auth_Component />
       </section>
