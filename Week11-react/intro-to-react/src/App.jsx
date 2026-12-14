@@ -1,12 +1,14 @@
-import { useState } from "react";
+import { useState } from "react"; /* auto import when using useSate */
 import heroImg from "./assets/hero.png";
 import reactLogo from "./assets/react.svg";
 import viteLogo from "./assets/vite.svg";
 import Nav from "./components/Nav/nav";
 import Header from "./components/Header/header";
-
+import Counter from "./components/Counter/counter";
 import "./App.css";
 import Footer from "./components/Footer/footer";
+import Input from "./components/Input/input";
+import Output from "./components/Output/output";
 /* 
   ? React Component
   * building block of React application
@@ -42,21 +44,62 @@ import Footer from "./components/Footer/footer";
   * parent is where the child component gets mounted to 
   * child retrieves it via parameter object
 
+  ? States (data that change instantly)
+  * A way for our react application to store data and watch it for any changes
+  * when a change occurs, a re-render will trigger
+  * a state is watched by a useState hook
+  * a hook is a function in React responsible for tracking
 */
 function App() {
   let intro = "Intro to react";
   let logoURL = "example.com";
-  let navValues = {
+
+  // ! Never mutate state directly
+  let [navValues, setNavValues] = useState({
     intro: "#intro",
     about: "#about",
     contact: "#contact",
-  };
+  });
+  function handleClick() {
+    total += 1; // this only updates the data
+    document.querySelector("#total").textContent = total; // need this to display on page
+    console.log(total);
+  }
+
+  function handleUpfateOfState() {
+    setNavValues(
+      (prevValue) => (
+        console.log("prevValue", prevValue),
+        {
+          ...prevValue,
+          ["about"]: "something",
+        }
+      ),
+    );
+  }
+
+  //     value, setFx           hook(initialValue)
+  let [total, setTotal] = useState(0);
+  // stateFx is always named setNameOfVaruable
+  // this can updates the data and on screen the same time
+  // * useState is an array with the variable , and a function that update the variable
+  // *  useSate tells React "Hey the varaible for example: total is updating!"
+
+  console.log(total);
+
+  let [text, setText] = useState("");
   return (
     <>
       {/*  <h1 className="header-title"> {intro}</h1> */}
       {/* Mounting React Component */}
       <Nav value={navValues} LogoLink={logoURL} />
+      <Counter count={total} title={"Counter App"} setTotal={setTotal} />
+      <div className="input=container">
+        <Input setText={setText} />
+        <Output text={text} />
+      </div>
       <Header />
+      <button onClick={handleUpfateOfState}>click Me</button>
       <Footer />
       {/* <nav>
         <a href="https://google.com">intro</a>
