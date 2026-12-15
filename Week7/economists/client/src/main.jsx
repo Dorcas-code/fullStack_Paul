@@ -5,7 +5,7 @@ import App from "./App.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    // ! this will duplicate console.log
-    <App />,
+    {/*    ! this will duplicate console.log */}
+    <App />
   </StrictMode>,
 );
