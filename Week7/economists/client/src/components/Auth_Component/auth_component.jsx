@@ -14,7 +14,7 @@ function Auth_Component() {
         id="email"
         name="email"
         placeholder="Enter Email"
-        onChange={(e) => console.log(e)}
+        onChange={(e) => setEmail(e.target.value)}
       />
       <br />
       <label for="pwd">Password: </label>
