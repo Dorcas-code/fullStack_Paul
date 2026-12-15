@@ -5,11 +5,14 @@ import "./auth_component.css";
 /* 
     ? Use rfc
     *merges export with the name of the function*/
-function Auth_Component() {
+function Auth_Component(props) {
+  // ? Props cannot be changed, and only from parent to child
+  console.log(props.fromParentToChild);
   let [fullName, setFullName] = useState("");
   let [password, setPassword] = useState("");
   let [email, setEmail] = useState("");
-  console.log("email", email);
+  let [login, setLogin] = useState(false);
+  console.log("login", login);
   return (
     <form action="" className="form-wrapper">
       {/*   <label for="full_name">Fullname: </label> */}
@@ -19,7 +22,11 @@ function Auth_Component() {
         id="full_name"
         placeholder="Enter Fullname"
         value={fullName}
-        onChange={(e) => setFullName(e.target.value)}
+        onChange={(e) => {
+          setFullName(e.target.value);
+          props.fromChildToParent(e.target.value);
+          /* //! send data from child to parent */
+        }}
       />{" "}
       {/*       <label for="email">Email: </label> */}
       <input
@@ -40,7 +47,17 @@ function Auth_Component() {
         minlength="8"
         onChange={(e) => setEmail(e.target.value)}
       />
-      <button>Auth</button>
+      <button type="button">Auth</button>
+      <button
+        type="button"
+        onClick={(e) => {
+          e.preventDefault();
+          setLogin(!login);
+        }}
+      >
+        Register/ login
+      </button>
+      {/* button in form default is type="submit" */}
     </form>
   );
 }

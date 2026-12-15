@@ -1,7 +1,8 @@
 import React from "react";
 
-function debug() {
-  return <div>Show Value from Auth as they're typed</div>;
+function Debug(props) {
+  console.log("debug", props.debug);
+  return <h1>{props.debug}</h1>;
 }
 
-export default debug;
+export default Debug;

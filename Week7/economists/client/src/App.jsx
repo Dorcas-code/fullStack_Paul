@@ -11,6 +11,9 @@ import Debug from "./components/debug";
 import "./App.css";
 
 function App() {
+  let someData = "data";
+  let [debugValues, setDebugValues] = useState("");
+
   let intro = "Intro to react";
   let logoURL = "example.com";
   let navValues = {
@@ -36,8 +39,11 @@ function App() {
 
       <section id="center">
         {/* <Count /> */}
-        <Auth_Component />
-        <Debug />
+        <Auth_Component
+          fromParentToChild={someData}
+          fromChildToParent={setDebugValues}
+        />
+        <Debug debug={debugValues} />
       </section>
       {/*       <Footer /> */}
     </>
