@@ -1,10 +1,30 @@
 nav {
-  background-color: #384697;
-  padding: 2em, 3em;
+  padding: 20px;
   display: flex;
-  gap: 1 em;
+  justify-content: start;
+  align-items: center;
+  gap: 1em;
 }
 
-a {
-  color: #ffffff;
+nav button {
+  min-width: 100px;
+  max-height: 20px;
+}
+
+.light-mode {
+  color: black !important;
+  backgound-color: white;
+}
+
+.dark-mode {
+  color: white;
+  background-color: #000000;
+}
+
+.light-mode a:-webkit-any-link {
+  color: #000000;
+}
+
+.dark-mode a:-webkit-any-link {
+  color: white;
 }

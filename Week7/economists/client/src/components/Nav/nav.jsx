@@ -1,7 +1,18 @@
 /* 
 ? Build with shortcut --> rfce (React functional comonent execution)
 */
+
+/* 
+  ? Challenge
+  * change the styling if the app by clicking the button
+  * the button should say light Mode if darkMode is true
+  * the button should say Dark Mode if Darkside is true
+  * The button should affect the styling of the entire app to change the mode
+  
+  */
+
 import React from "react";
+
 import "./nav.css";
 import Link from "../Link/link";
 
@@ -14,20 +25,31 @@ function Nav(props) {
   let navlinks = Object.values(props.value);
   console.log(navText, navlinks);
   return (
-    <nav className="navigation-container">
-      {/*  <a href="">Intro</a>
+    <section className={props.mode ? "light-mode" : "dark-mode"}>
+      <nav className="navigation-container ">
+        <button
+          type="button"
+          onClick={(e) => {
+            e.preventDefault();
+            props.controlMode(!props.mode);
+          }}
+        >
+          {!props.mode ? "Dark" : "Light"}
+        </button>
+        {/*  <a href="">Intro</a>
       <a href="">About</a>
       <a href="">Contact</a> */}
 
-      {navlinks.map((t) => (
-        <Link link={t} linkText={t.slice(1)} linkClass="link_class" />
-      ))}
+        {navlinks.map((t) => (
+          <Link link={t} linkText={t.slice(1)} linkClass="link_class" />
+        ))}
 
-      {/*.forEach() does not return anything
+        {/*.forEach() does not return anything
          .map() return a new array
           .forEach() is for doing something with each item, such as printing it. It returns undefined.
           .map() creates a new array from the values you return */}
-    </nav>
+      </nav>
+    </section>
   );
 }
 

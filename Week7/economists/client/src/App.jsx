@@ -13,7 +13,7 @@ import "./App.css";
 function App() {
   let someData = "data";
   let [debugValues, setDebugValues] = useState("");
-
+  let [light, setLight] = useState(false);
   let intro = "Intro to react";
   let logoURL = "example.com";
   let navValues = {
@@ -34,10 +34,15 @@ function App() {
       {/*  <h1 className="header-title"> {intro}</h1> */}
       {/* Mounting React Component */}
 
-      {/*       <Nav value={navValues} LogoLink={logoURL} /> */}
+      <Nav
+        value={navValues}
+        LogoLink={logoURL}
+        mode={light}
+        controlMode={setLight}
+      />
       {/*       <Header /> */}
 
-      <section id="center">
+      <section id="center" className={light ? "light-mode" : "dark-mode"}>
         {/* <Count /> */}
         <Auth_Component
           fromParentToChild={someData}

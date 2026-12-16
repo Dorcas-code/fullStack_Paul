@@ -4,7 +4,14 @@ import { useState } from "react";
 import "./auth_component.css";
 /* 
     ? Use rfc
-    *merges export with the name of the function*/
+    *merges export with the name of the function
+    
+    ? Conditional Rendering
+    * allows us to render parts of UI based on a condition
+    * can ONLY use expressions within React's return statement
+    * A statement is an instruction of code (may not have value), an expression must return a value
+    
+    */
 function Auth_Component(props) {
   // ? Props cannot be changed, and only from parent to child
   console.log(props.fromParentToChild);
@@ -13,22 +20,25 @@ function Auth_Component(props) {
   let [email, setEmail] = useState("");
   let [login, setLogin] = useState(false);
   console.log("login", login);
+
   return (
     <form action="" className="form-wrapper">
       {/*   <label for="full_name">Fullname: </label> */}
-      <input
-        type="text"
-        name="full-name"
-        id="full_name"
-        placeholder="Enter Fullname"
-        value={fullName}
-        onChange={(e) => {
-          setFullName(e.target.value);
-          props.fromChildToParent(e.target.value);
-          /* //! send data from child to parent */
-        }}
-      />{" "}
-      {/*       <label for="email">Email: </label> */}
+      {!login ? null : (
+        <input
+          type="text"
+          name="full-name"
+          id="full_name"
+          placeholder="Enter Fullname"
+          value={fullName}
+          onChange={(e) => {
+            setFullName(e.target.value);
+            props.fromChildToParent(e.target.value);
+            /* //! send data from child to parent */
+          }}
+        />
+      )}
+      {/*       <l==abel for="email">Email: </label> */}
       <input
         type="email"
         id="email"
@@ -55,7 +65,12 @@ function Auth_Component(props) {
           setLogin(!login);
         }}
       >
-        Register/ login
+        {login ? "Register" : "Login"}
+        {/* 
+          if(login) {return "Register"}
+
+          this will cause error
+        */}
       </button>
       {/* button in form default is type="submit" */}
     </form>
