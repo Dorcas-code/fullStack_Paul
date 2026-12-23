@@ -12,15 +12,55 @@ import "./auth_component.css";
     * A statement is an instruction of code (may not have value), an expression must return a value
     
     */
+
 function Auth_Component(props) {
   // ? Props cannot be changed, and only from parent to child
   console.log(props.fromParentToChild);
+
   let [fullName, setFullName] = useState("");
   let [password, setPassword] = useState("");
   let [email, setEmail] = useState("");
   let [login, setLogin] = useState(false);
-  console.log("login", login);
+  /*   console.log("login", login); */
 
+  let apiPOST = (e) => {
+    let url = login
+      ? "http://127.0.0.1/login"
+      : "http://127.0.0.1:4000/register";
+
+    let body = !login
+      ? { email, password }
+      : { full_name: fullName, email, password };
+
+    console.log(body);
+    /*    // output: object
+      {
+        "email": "d",
+        "password": "dd1234"
+      } */
+    console.log(JSON.stringify(body));
+
+    /*    // output: JSON object 
+     ? JSON object lighter and easier to send over the internet
+        {"email":"d","password":"dd1234"}
+   */
+
+    fetch(url, {
+      method: "POST",
+      body: JSON.stringify(body),
+      headers: new Headers({
+        "Content-Type": "application/json",
+      }),
+    })
+      .then((res) => res.json())
+      .then((data) => console.log(data));
+  };
+
+  /*
+   * 1. fetch() waits for the server’s response. The first .then() receives it as res.
+   * 2.1 res.json() reads and converts the response body. That also takes time,
+   * 2.2 so the second .then() waits for it and receives the result as data.
+   */
   return (
     <form action="" className="form-wrapper">
       {/*   <label for="full_name">Fullname: </label> */}
@@ -55,9 +95,11 @@ function Auth_Component(props) {
         value={password}
         name="password"
         minlength="8"
-        onChange={(e) => setEmail(e.target.value)}
+        onChange={(e) => setPassword(e.target.value)}
       />
-      <button type="button">Auth</button>
+      <button type="button" onClick={apiPOST}>
+        Go
+      </button>
       <button
         type="button"
         onClick={(e) => {
