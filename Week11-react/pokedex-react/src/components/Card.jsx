@@ -10,11 +10,17 @@ function Card(props) {
       <div className="poke-img">
         <img src={props.data.sprites.front_shiny} alt="" />
       </div>
-      <p className="name">{props.data.name}</p>
-      <p className="weight">{props.data.weight}</p>
-      <p className="base-experience">Base Experience</p>
+      <p className="name">
+        <b>Name</b>:{props.data.name}
+      </p>
+      <p className="weight">
+        <b>Weight</b>: {props.data.weight}
+      </p>
+      {/*    <p className="base-experience">Base Experience</p> */}
       <div className="abilities">
-        <p>Abilities</p>
+        <p>
+          <b>Abilities</b>:
+        </p>
         {props.data.abilities.map((a) => (
           <p>{a.ability.name}</p>
         ))}
