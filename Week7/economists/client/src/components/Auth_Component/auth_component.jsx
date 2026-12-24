@@ -24,8 +24,8 @@ function Auth_Component(props) {
   /*   console.log("login", login); */
 
   let apiPOST = (e) => {
-    let url = login
-      ? "http://127.0.0.1/login"
+    let url = !login
+      ? "http://127.0.0.1:4000/login"
       : "http://127.0.0.1:4000/register";
 
     let body = !login
@@ -53,13 +53,20 @@ function Auth_Component(props) {
       }),
     })
       .then((res) => res.json())
-      .then((data) => console.log(data));
+      .then((data) => console.log(data))
+      .catch((err) => console.log(err));
   };
 
   /*
-   * 1. fetch() waits for the server’s response. The first .then() receives it as res.
-   * 2.1 res.json() reads and converts the response body. That also takes time,
-   * 2.2 so the second .then() waits for it and receives the result as data.
+    ? Fetch + POST
+    * we can send all types of requests using fetch 
+    * second parameter has options { }
+    * can define method, body, headers and so on
+
+    ? Fetch + .then()
+    * 1. fetch() waits for the server’s response. The first .then() receives it as res.
+    * 2.1 res.json() reads and converts the response body. That also takes time,
+    * 2.2 so the second .then() waits for it and receives the result as data.
    */
   return (
     <form action="" className="form-wrapper">
@@ -94,7 +101,7 @@ function Auth_Component(props) {
         id="password"
         value={password}
         name="password"
-        minlength="8"
+        minLength="8"
         onChange={(e) => setPassword(e.target.value)}
       />
       <button type="button" onClick={apiPOST}>
@@ -119,3 +126,10 @@ function Auth_Component(props) {
   );
 }
 export default Auth_Component;
+
+/* 
+  ? Storing Stuff in the Browser
+  * browsers can temporarily store data
+  * this data is related to the website(s) or web spp(s)
+  * 
+*/

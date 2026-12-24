@@ -41,22 +41,21 @@ app.listen(PORT, HOST, async () => {
     * we put the before in the middle or after routes
     * NO NEED IMPORT EXPORT ANYMORE
 */
-
 const corsOptions = {
-    "origin": "http://127.0.0.1:4000/",
+    "origin": "http://127.0.0.1:5173",
     // ? Only localhost with port 4000 is allow to access the api 
     // * origin: * anyone can get access to the API
     // * Can be viewed with header :access-control in
-    /*   "methods": "POST" */
+    "methods": "POST"
     // ? ONly accept POST request
 }
 
 // ? 1. jsonify the body 2. go to authRoutes 3. go to routes 
 /* app.use(rateLimiter) */
 app.use(express.json())
-/* app.use(cors(corsOptions)) */
+app.use(cors(corsOptions))
 // we add the cors on top of all other middleware
-app.use(headers)
+/* app.use(headers) */
 
 
 app.use(authRoutes)
