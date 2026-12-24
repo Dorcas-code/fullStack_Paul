@@ -130,6 +130,36 @@ export default Auth_Component;
 /* 
   ? Storing Stuff in the Browser
   * browsers can temporarily store data
-  * this data is related to the website(s) or web spp(s)
-  * 
+  * this data is related to the website(s) or web app(s)
+  * accessed via inspector > application tab
+  * there are all examples of clien-side cache
+  * cppkies, session, and local storage can be accessed in JS
+  * key : value pairs
+  ! source of XSS and XSRF attacks
+
+  ? Three ways to store data in the browser
+  * cookie
+    * sent to the server with each HTTP request 
+    * around 4KB size limit
+    * expiration configuration
+    * shared across tabs (same domain)
+    * can be secure (HTTP or HTTPS) but XSS vulnerable
+    * slow performance because sent with requests
+    * auth, tracking and server comm
+  *session storage
+    * not sent to the server
+    * 5mb limit
+    * expires the moment tab or window is closed
+    * available in current tab only
+    * XSS vulnerability
+    * fast
+    * UI state changes (data lists, form data)
+  * local storage
+    * not sent to the server
+    * 5mb limit
+    * stays around unless cleared
+    * shared across same origin tabs
+    * XSS vulnerable
+    * fast
+    * auth, and persistent data such as theme, preference, token, etc
 */
